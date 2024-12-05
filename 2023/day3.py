@@ -1,7 +1,6 @@
 import re
 
 file_path = 'input_files/day3.txt'
-# https://adventofcode.com/2023/day/3
 
 with open(file_path, 'r') as file:
 	day_3_puzzle_input = file.read()
