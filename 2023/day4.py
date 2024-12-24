@@ -42,7 +42,6 @@ def part_one(puzzle_input):
 
 def part_two(puzzle_input):
 	cards = [1] * (len(puzzle_input.split('\n')) - 1)
-	print(len(cards))
 
 	for i, card in enumerate(parse_scratcher(puzzle_input)):
 		overlap = set(card[0]) & set(card[1])
@@ -54,8 +53,8 @@ def part_two(puzzle_input):
 
 # https://adventofcode.com/2023/day/4
 def main():
-	print('Part One:', part_one(day4_puzzle_input))
-	print('Part Two:', part_two(day4_puzzle_input))
+	print('Part One:', part_one(day4_puzzle_input))  # 20667
+	print('Part Two:', part_two(day4_puzzle_input))  # 5833065
 
 
 if __name__ == '__main__':
