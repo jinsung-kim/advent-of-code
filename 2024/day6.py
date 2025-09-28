@@ -54,7 +54,7 @@ def part_one(puzzle_input):
 	return map_pos  # Returns this so that we can reuse the potential map positions in part two.
 
 
-def find_loop(grid, starting_pos):
+def find_loop(grid, starting_pos) -> bool:
 	curr_pos = starting_pos
 	visited = set()
 	visited.add(curr_pos)
@@ -65,25 +65,22 @@ def find_loop(grid, starting_pos):
 		ni, nj = curr_pos[0] + delta[0], curr_pos[1] + delta[1]
 
 		if not in_bounds(grid, ni, nj):
-			return 0  # Guard leaves the grid
+			return False
 
 		if grid[ni][nj] in ['#', 'O']:
-			# Turn right
 			curr_pos = (curr_pos[0], curr_pos[1], options[orientation][0])
 		elif (ni, nj, orientation) in visited:
-			return 1  # Loop detected
+			return True
 		else:
-			# Move forward
 			visited.add((ni, nj, orientation))
 			curr_pos = (ni, nj, orientation)
 
-	return 0
+	return False
 
 
 def part_two(puzzle_input, visited_map_positions) -> int:
 	grid = parse_grid(puzzle_input)
 
-	# Find starting position and orientation
 	starting_pos = (-1, -1, None)
 	for i in range(len(grid)):
 		for j in range(len(grid[0])):
