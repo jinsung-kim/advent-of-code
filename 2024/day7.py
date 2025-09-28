@@ -35,25 +35,22 @@ def can_sum_target(t, nums):
 def can_sum_target_with_concat(t, nums):
 	n = len(nums)
 
-	def dfs(ind, acc, curr):
+	def dfs(ind, curr):
 		if ind == n:
-			return acc + int(curr) == t
+			return curr == t
 
-		# 1. Concatenate → extend current token
-		if dfs(ind + 1, acc, curr + str(nums[ind])):
+		if dfs(ind + 1, curr + nums[ind]):
 			return True
 
-		# 2. Commit current with +
-		if dfs(ind + 1, acc + int(curr), str(nums[ind])):
+		if dfs(ind + 1, curr * nums[ind]):
 			return True
 
-		# 3. Commit current with *
-		if dfs(ind + 1, acc * int(curr), str(nums[ind])):
+		if dfs(ind + 1, int(str(curr) + str(nums[ind]))):
 			return True
 
 		return False
 
-	return dfs(1, 0, str(nums[0]))
+	return dfs(1, nums[0])
 
 
 def part_one(puzzle_input):
@@ -84,8 +81,8 @@ def part_two(puzzle_input):
 
 # https://adventofcode.com/2024/day/7
 def main():
-	print(part_one(day7_puzzle_input))  # 303876485655
-	print(part_two(day7_puzzle_input))
+	print('Part One:', part_one(day7_puzzle_input))  # 303876485655
+	print('Part Two:', part_two(day7_puzzle_input))  # 146111650210682
 
 
 if __name__ == '__main__':
