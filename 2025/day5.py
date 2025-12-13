@@ -49,7 +49,7 @@ def part_two(fresh_ids):
 
 
 
-# # https://adventofcode.com/2025/day/5
+# https://adventofcode.com/2025/day/5
 def main():
 	print(part_one(ranges, values))  # 739
 	print(part_two(ranges))  # 344486348901788

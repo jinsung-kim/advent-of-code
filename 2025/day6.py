@@ -59,7 +59,6 @@ def part_two():
 
 		# Done iterating through row. Run the operation.
 		curr_sign = s[s_index]
-		print(curr_sign, int(num))
 		if curr_sign == "*":
 			if curr == 0:
 				curr = 1

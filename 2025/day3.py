@@ -64,8 +64,8 @@ def part_two(puzzle_input):
 
 # https://adventofcode.com/2025/day/3
 def main():
-	print(part_one(day3_puzzle_input)) # 17113
-	print(part_two(day3_puzzle_input)) #
+	print(part_one(day3_puzzle_input))  # 17113
+	print(part_two(day3_puzzle_input))  # 169709990062889
 
 if __name__ == '__main__':
 	main()

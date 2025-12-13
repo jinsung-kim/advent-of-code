@@ -12,7 +12,7 @@ def part_two(puzzle_input):
 	pass
 
 
-# # https://adventofcode.com/2025/day/4
+# https://adventofcode.com/2025/day/4
 def main():
 	print(part_one(day_puzzle_input))
 	print(part_two(day_puzzle_input))

@@ -35,9 +35,10 @@ def solve(puzzle_input, part_two=False):
 		return sum(invalids)
 
 
+# https://adventofcode.com/2025/day/2
 def main():
-	print(solve(day2_puzzle_input)) # 28146997880
-	print(solve(day2_puzzle_input, True))
+	print(solve(day2_puzzle_input))  # 28146997880
+	print(solve(day2_puzzle_input, True))  # 40028128307
 
 
 if __name__ == '__main__':
