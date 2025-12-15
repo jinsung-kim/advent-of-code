@@ -70,13 +70,29 @@ def part_one(coordinates):
 
 
 def part_two(coordinates):
-	pass
+	pq = []
+	for i in range(len(coordinates)):
+		for j in range(i + 1, len(coordinates)):
+			d = euclidean_distance(coordinates[i], coordinates[j])
+			heapq.heappush(pq, (d, i, j))
+
+	uf = UnionFind(len(coordinates))
+
+	last_edge = None
+	while pq:
+		_, a, b = heapq.heappop(pq)
+		if uf.union(a, b):
+			last_edge = (a, b)
+		if len(set(uf.find(k) for k in range(len(coordinates)))) == 1:
+			break
+	a, b = last_edge
+	return coordinates[a][0] * coordinates[b][0]
 
 
 # https://adventofcode.com/2025/day/8
 def main():
 	print(part_one(coords))  # 57970
-	print(part_two(coords))
+	print(part_two(coords))  # 8520040659
 
 
 if __name__ == "__main__":
