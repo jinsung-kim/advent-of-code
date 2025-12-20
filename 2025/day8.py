@@ -46,13 +46,18 @@ def euclidean_distance(a, b):
 
 	return sqrt(pow(bx - ax, 2) + pow(by - ay, 2) + pow(bz - az, 2))
 
-def part_one(coordinates):
+
+def build_map(coordinates):
 	pq = []
 	for i in range(len(coordinates)):
 		for j in range(i + 1, len(coordinates)):
 			d = euclidean_distance(coordinates[i], coordinates[j])
 			heapq.heappush(pq, (d, i, j))
 
+	return pq
+
+def part_one(coordinates):
+	pq = build_map(coordinates)
 	uf = UnionFind(len(coordinates))
 
 	pairs_checked = 0
@@ -70,12 +75,7 @@ def part_one(coordinates):
 
 
 def part_two(coordinates):
-	pq = []
-	for i in range(len(coordinates)):
-		for j in range(i + 1, len(coordinates)):
-			d = euclidean_distance(coordinates[i], coordinates[j])
-			heapq.heappush(pq, (d, i, j))
-
+	pq = build_map(coordinates)
 	uf = UnionFind(len(coordinates))
 
 	last_edge = None
