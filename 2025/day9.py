@@ -1,6 +1,3 @@
-from math import inf
-
-
 file_path = "input_files/day9.txt"
 
 with open(file_path, 'r') as file:
