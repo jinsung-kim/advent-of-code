@@ -1,4 +1,4 @@
-file_path = "input_files/day1.txt"
+file_path = "input_files/day01.txt"
 
 from collections import Counter
 
